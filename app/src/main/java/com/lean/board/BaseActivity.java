@@ -44,37 +44,25 @@ public abstract class BaseActivity extends Activity {
         if (hasFocus) applySystemBars();
     }
 
-    /** 按「全屏显示」设置：全屏时真正隐藏状态栏且内容铺满到顶部（背景覆盖状态栏区域）；非全屏时状态栏透明、图标随主题深浅。 */
+    /** 状态栏透明、图标随主题深浅；全屏开关已移除，始终保留状态栏。 */
     protected void applySystemBars() {
         try {
             Window w = getWindow();
             if (w == null) return;
-            boolean full = Settings.fullscreen(this);
             boolean dark = night();
             // 必须先拿 decor：PhoneWindow.getInsetsController() 在 decor 尚未安装时会直接 NPE。
             View decor = w.getDecorView();
             if (decor == null) return;
             if (Build.VERSION.SDK_INT >= 30) {
-                w.setDecorFitsSystemWindows(!full);
+                w.setDecorFitsSystemWindows(true);
                 WindowInsetsController c = decor.getWindowInsetsController();
                 if (c == null) return;
-                if (full) {
-                    c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-                    c.hide(WindowInsets.Type.statusBars());
-                    c.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
-                } else {
-                    c.show(WindowInsets.Type.statusBars());
-                    c.setSystemBarsAppearance(dark ? 0 : WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
-                            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
-                }
+                c.show(WindowInsets.Type.statusBars());
+                c.setSystemBarsAppearance(dark ? 0 : WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
             } else {
                 int flags = decor.getSystemUiVisibility();
-                if (full) {
-                    flags |= View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                            | View.SYSTEM_UI_FLAG_FULLSCREEN;
-                } else {
-                    flags &= ~(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
-                }
+                flags &= ~(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
                 if (Build.VERSION.SDK_INT >= 23) {
                     if (dark) flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
                     else flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
@@ -82,31 +70,8 @@ public abstract class BaseActivity extends Activity {
                 decor.setSystemUiVisibility(flags);
             }
         } catch (Throwable ignored) {
-            // 个别 ROM 的 WindowInsets 实现异常时静默降级，绝不因全屏设置影响启动
+            // 个别 ROM 的 WindowInsets 实现异常时静默降级，不影响启动
         }
-    }
-
-    /** 全屏模式下状态栏被隐藏，内容需让开顶部状态栏/刘海高度；背景壁纸仍铺满到屏幕顶端。 */
-    protected int topInsetPad() {
-        if (!Settings.fullscreen(this)) return 0;
-        int res = 0;
-        try {
-            int id = getResources().getIdentifier("status_bar_height", "dimen", "android");
-            if (id > 0) res = getResources().getDimensionPixelSize(id);
-        } catch (Throwable ignored) {
-        }
-        try {
-            WindowInsets wi = getWindow().getDecorView().getRootWindowInsets();
-            if (wi != null) {
-                int cut;
-                if (Build.VERSION.SDK_INT >= 30) cut = wi.getInsets(WindowInsets.Type.displayCutout()).top;
-                else cut = wi.getSystemWindowInsetTop();
-                if (cut > res) res = cut;
-            }
-        } catch (Throwable ignored) {
-        }
-        if (res <= 0) res = dp(28);
-        return res;
     }
 
     protected int dp(int v) {
@@ -117,13 +82,11 @@ public abstract class BaseActivity extends Activity {
         return Ui.night(this);
     }
 
-    /** 竖直页面根布局，带玻璃壁纸背景；全屏模式下内容避开状态栏高度。 */
+    /** 竖直页面根布局，带玻璃壁纸背景。 */
     protected LinearLayout page() {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackground(Ui.wallpaper(this));
-        int top = topInsetPad();
-        if (top > 0) root.setPadding(0, top, 0, 0);
         return root;
     }
 

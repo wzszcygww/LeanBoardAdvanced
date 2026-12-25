@@ -1,5 +1,7 @@
 package com.lean.board.xiangqi;
 
+import com.lean.board.Concurrency;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -898,7 +900,7 @@ public class XiangqiGame {
                     if (ga > a) a = ga;
                 }
                 v = -negamax(depth - 1, -INF, -a, 1, opp);
-                if (sa != null && v > a) sa.accumulateAndGet(v, Math::max);
+                if (sa != null && v > a) Concurrency.raiseMax(sa, v);
             }
             unmakeMove(mv, color, cap);
             if (aborted) break;

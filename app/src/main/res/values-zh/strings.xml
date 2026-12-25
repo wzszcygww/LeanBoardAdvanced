@@ -20,7 +20,6 @@
     <string name="diff_easy">简单</string>
     <string name="diff_normal">正常</string>
     <string name="diff_hard">困难</string>
-    <string name="diff_hell">地狱</string>
     <string name="side_black">执黑先行</string>
     <string name="side_white">执白后行</string>
     <string name="side_red">执红先行</string>
@@ -53,8 +52,6 @@
     <string name="forbidden_44">四四禁手</string>
     <string name="forbidden_33">三三禁手</string>
     <string name="forbidden_generic">禁手</string>
-    <string name="records_hint">棋谱自动保存（无需权限）</string>
-    <string name="records_count_fmt">已归档 %d 局</string>
     <string name="settings_theme">深色模式</string>
     <string name="theme_system">跟随系统</string>
     <string name="theme_dark">深色</string>
@@ -93,30 +90,16 @@
     <string name="storage_common_title">其他</string>
     <string name="storage_common">对局历史：shared_prefs/game_history.xml\n设置：shared_prefs/settings.xml\n昵称与头像：shared_prefs/profile.xml、files/avatar.png</string>
     <string name="lan_desc">与同一 Wi-Fi 下的朋友对战，或通过 IPv6 直连。</string>
-    <string name="lan_host">创建房间</string>
-    <string name="lan_join">加入房间</string>
-    <string name="lan_port">端口</string>
-    <string name="lan_waiting">等待对手加入…</string>
-    <string name="lan_your_ip">本机地址（发给朋友）：</string>
     <string name="lan_scan">重新搜索</string>
     <string name="lan_scanning">正在搜索附近的房间…</string>
     <string name="lan_found">发现房间，点击加入</string>
     <string name="lan_none">没找到房间，请确认两台设备在同一 Wi-Fi。</string>
-    <string name="lan_manual">手动连接（IPv6 / IPv4）</string>
     <string name="lan_ip_hint">如 2408:… 或 192.168.1.5</string>
     <string name="lan_connect">连接</string>
     <string name="lan_connecting">连接中…</string>
     <string name="lan_failed">连接失败</string>
     <string name="lan_peer_left">对方已断开</string>
     <string name="lan_peer_turn">对方思考中…</string>
-    <string name="lan_desync">棋局不同步，连接已关闭</string>
-    <string name="lan_undo_req">对方请求悔棋 %d 着，同意吗？</string>
-    <string name="lan_reset_req">对方请求重开，同意吗？</string>
-    <string name="lan_undo_wait">等待对方回应…</string>
-    <string name="lan_denied">对方拒绝了</string>
-    <string name="lan_allow">同意</string>
-    <string name="lan_deny">拒绝</string>
-    <string name="lan_host_side">房主执子</string>
     <string name="lan_privacy">设备之间直接连接，不经过服务器。</string>
     <string name="menu_doudizhu">斗地主</string>
     <string name="menu_lan_hub">联机大厅</string>
@@ -126,38 +109,28 @@
     <string name="tab_chess">棋类</string>
     <string name="tab_cards">牌类</string>
     <string name="tab_me">我的</string>
-    <string name="mini_more">更多小游戏敬请期待。</string>
     <string name="ms_title">扫雷</string>
     <string name="cards_more">更多牌类（敬请期待）</string>
     <string name="cards_desc">好友房，带计分。</string>
     <string name="profile_hint">点击修改昵称 / 头像</string>
     <string name="profile_edit">编辑资料</string>
     <string name="profile_reroll">随机昵称 + 头像</string>
-    <string name="profile_rerolled">已随机生成</string>
     <string name="save">保存</string>
     <string name="go_pass">停一手</string>
-    <string name="p1_win">玩家1 胜！</string>
-    <string name="p2_win">玩家2 胜！</string>
-    <string name="p1_turn">轮到 玩家1</string>
-    <string name="p2_turn">轮到 玩家2</string>
     <string name="new_game">新游戏</string>
     <string name="score">分数</string>
     <string name="best_score">最高</string>
     <string name="win_2048">达成 2048！</string>
     <string name="game_over">游戏结束</string>
     <string name="flag_mode">插旗模式</string>
-    <string name="flag_mode_on">插旗模式 开</string>
     <string name="ms_easy">简单 9×9</string>
     <string name="ms_hard">困难 16×16</string>
     <string name="ms_left">剩余雷数</string>
     <string name="ms_win">你赢了！</string>
     <string name="ms_lose">踩雷了！</string>
     <string name="lan_manual_try">没找到？试试手动连接</string>
-    <string name="lan_accept_title">连接请求</string>
-    <string name="lan_accept_fmt">%1$s（%2$s）请求连接，是否接受？</string>
     <string name="lan_accept">接受</string>
     <string name="lan_reject">拒绝</string>
-    <string name="lan_mute">两分钟内不再弹出来自TA的邀请</string>
     <string name="ddz_desc">三人斗地主。创建或加入房间，三人准备后自动发牌。</string>
     <string name="ddz_create">创建房间</string>
     <string name="ddz_encrypt">加密房间（6位验证码）</string>
@@ -179,8 +152,6 @@
     <string name="ddz_play">出牌</string>
     <string name="ddz_pass">不出</string>
     <string name="ddz_hint">提示</string>
-    <string name="ddz_emo">互动</string>
-    <string name="ddz_chat">聊天</string>
     <string name="ddz_leave">离开牌桌</string>
     <string name="ddz_hold_hint">三人到齐并都点准备后自动发牌。</string>
     <string name="ddz_room_hint">房间已在本机 %1$s:%2$d\n对方用「手动加入」填：%1$s:%2$d</string>
@@ -198,8 +169,6 @@
     <string name="mode_pvp_desc">一台手机两人对下</string>
     <string name="mode_lan_badge">联</string>
     <string name="mode_lan_desc">同一 Wi-Fi 直连，不经服务器</string>
-    <string name="lan_host_desc">开房等朋友加入</string>
-    <string name="lan_join_desc">搜索附近房间或输入地址</string>
     <string name="lan_square_note">联机统一使用 9 路棋盘与标准规则。</string>
     <string name="square_go_desc">9/13/19 路 · 数子或数目</string>
     <string name="square_chess_desc">完整规则 · 可关闭王车易位</string>
@@ -276,7 +245,6 @@
     <string name="settings_fullscreen">全屏显示</string>
     <string name="settings_material">界面材质</string>
     <string name="material_liquid">半透明</string>
-    <string name="material_translucent">半透明</string>
     <string name="material_solid">实色</string>
 
     <!-- 中途结束警告 -->
@@ -289,7 +257,6 @@
     <string name="history_games_title">棋类对局历史</string>
     <string name="history_no_records">暂无已完成的棋类对局</string>
     <string name="history_entry_fmt">%1$s · %2$s · %3$s</string>
-    <string name="history_mode_fmt">%1$s · %2$s</string>
     <string name="history_result_win">胜</string>
     <string name="history_result_lose">负</string>
     <string name="history_result_draw">和</string>
@@ -302,7 +269,6 @@
     <string name="replay_next">下一手</string>
     <string name="replay_first">开头</string>
     <string name="replay_last">结尾</string>
-    <string name="replay_speed">速度</string>
     <string name="replay_step_fmt">第 %1$d / %2$d 手</string>
     <string name="replay_no_moves">无可演示着法</string>
     <string name="ms_result_win">胜利</string>
@@ -396,7 +362,6 @@
     <string name="ddz_send">发送</string>
     <string name="ddz_chat_log">聊天记录</string>
     <string name="ddz_chat_empty">还没有聊天</string>
-    <string name="ddz_quick">快捷语</string>
     <string name="ddz_mult_fmt">倍数 ×%d</string>
     <string name="ddz_called_fmt">%s 叫地主</string>
     <string name="ddz_grabbed_fmt">%s 抢地主，倍数翻倍</string>
@@ -432,37 +397,27 @@
     <string name="g_snake_desc">经典像素 · 四向操作 · 越吃越快</string>
     <string name="g_merge">合成大西瓜</string>
     <string name="g_merge_desc">物理掉落 · 同类合并 · 冲十一级</string>
-    <string name="g_combo">连击</string>
     <string name="g_lines">消行</string>
     <string name="g_level">等级</string>
     <string name="g_steps">步数</string>
     <string name="g_next">下一个</string>
-    <string name="g_hold">暂存</string>
     <string name="g_erase">擦除</string>
     <string name="g_notes">笔记</string>
     <string name="g_hint">提示</string>
     <string name="g_undo">撤销</string>
     <string name="g_size">尺寸</string>
-    <string name="g_speed">速度</string>
     <string name="g_pause">暂停</string>
-    <string name="g_resume">继续</string>
     <string name="g_sudoku_win">完成！用时 %s</string>
-    <string name="g_sudoku_note_on">笔记已开</string>
-    <string name="g_sudoku_note_off">笔记已关</string>
     <string name="g_puzzle_win">拼好了！%1$d 步 · %2$s</string>
     <string name="g_snake_over">撞到了，得分 %d</string>
-    <string name="g_snake_ready">点方向键开始</string>
     <string name="g_tetris_over">游戏结束 · 得分 %d</string>
     <string name="g_merge_over">西瓜太小了，得分 %d</string>
     <string name="g_merge_best">最大 %s</string>
-    <string name="g_start">开始</string>
     <string name="g_easy">简单</string>
     <string name="g_normal">普通</string>
     <string name="g_hard">困难</string>
     <string name="g_small">小</string>
     <string name="g_large">大</string>
-    <string name="g_slow">慢</string>
-    <string name="g_fast">快</string>
     <string name="g_paused">已暂停</string>
     <string name="g_left">左移</string>
     <string name="g_right">右移</string>
@@ -489,7 +444,7 @@
     <string name="winrate_label_fmt">%1$s %2$d%%</string>
     <string name="winrate_eval_label">AI 胜率</string>
 
-    <string name="strength_hint_gomoku">1%–100%，Rapfi 引擎；100% 为最强</string>
-    <string name="strength_hint_xiangqi">1%–100%，Pikafish 引擎 + 候选加权；100% 为最强</string>
-    <string name="strength_hint_chess">1%–100%，Stockfish 引擎 + 候选加权；100% 为最强</string>
+    <string name="strength_hint_gomoku" formatted="false">1%–100%，Rapfi 引擎；100% 为最强</string>
+    <string name="strength_hint_xiangqi" formatted="false">1%–100%，Pikafish 引擎 + 候选加权；100% 为最强</string>
+    <string name="strength_hint_chess" formatted="false">1%–100%，Stockfish 引擎 + 候选加权；100% 为最强</string>
 </resources>

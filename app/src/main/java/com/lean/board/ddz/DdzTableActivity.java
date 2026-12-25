@@ -815,7 +815,9 @@ public class DdzTableActivity extends Activity implements DdzNet.L {
             float x = cx - total / 2;
             java.util.HashMap<Integer, Integer> seen = new java.util.HashMap<>();
             for (int r : cards) {
-                int ord = seen.merge(r, 1, Integer::sum) - 1;
+                Integer prevOrd = seen.get(r);
+                int ord = prevOrd == null ? 0 : prevOrd;
+                seen.put(r, ord + 1);
                 drawCard(c, r, x, cy - ch / 2, cw, ch, false, 14, ord);
                 x += gap;
             }
@@ -847,7 +849,9 @@ public class DdzTableActivity extends Activity implements DdzNet.L {
                 boolean chosen = i < sel.length && sel[i];
                 float yy = chosen ? y - dp(14) : y;
                 int rank = hand.get(i);
-                int ord = seen.merge(rank, 1, Integer::sum) - 1;
+                Integer prevOrd = seen.get(rank);
+                int ord = prevOrd == null ? 0 : prevOrd;
+                seen.put(rank, ord + 1);
                 drawCard(c, rank, x, yy, cw, ch, chosen, 16, ord);
                 x += gap;
             }

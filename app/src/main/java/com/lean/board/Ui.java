@@ -66,11 +66,9 @@ public final class Ui {
         w.setBackgroundDrawable(wallpaper(a));
         // 状态栏/导航栏透明，让壁纸延伸到系统栏下方，不再出现一条黑色横条
         try {
-            if (Build.VERSION.SDK_INT >= 21) {
-                w.addFlags(android.view.WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-                w.setStatusBarColor(Color.TRANSPARENT);
-                w.setNavigationBarColor(Color.TRANSPARENT);
-            }
+            w.addFlags(android.view.WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            w.setStatusBarColor(Color.TRANSPARENT);
+            w.setNavigationBarColor(Color.TRANSPARENT);
         } catch (Throwable ignored) {
         }
     }

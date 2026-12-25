@@ -844,7 +844,6 @@ public class PlayActivity extends BaseActivity {
 
     /** 联机“数据异常”：对方同步来的棋步/局面指纹与本地对不上（被改过存档或走了非法步）。 */
     private void desync() {
-        android.util.Log.d("LN", "desync!");
         if (lanEnded) return;
         lanEnded = true;
         if (sess != null) sess.close();
@@ -902,7 +901,6 @@ public class PlayActivity extends BaseActivity {
      * 任一不满足即“数据异常”。
      */
     private void handleNet(JSONObject o) {
-        android.util.Log.d("LN", "handleNet " + o);
         if (lanEnded || sess == null) return;
         String t = o.optString("t");
         try {

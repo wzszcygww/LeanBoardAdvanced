@@ -1,5 +1,7 @@
 package com.lean.board.board;
 
+import com.lean.board.Concurrency;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -675,7 +677,7 @@ public class GoGame implements SquareGame {
                 pre[idx] = sc;
                 pts.add(new int[]{y, x, idx});
             }
-        pts.sort((a, b) -> {
+        java.util.Collections.sort(pts, (a, b) -> {
             int c = Integer.compare(pre[b[2]], pre[a[2]]);
             return c != 0 ? c : Integer.compare(a[2], b[2]);
         });
@@ -703,7 +705,7 @@ public class GoGame implements SquareGame {
             int[] p = pts.get(i);
             chosen.add(new int[]{p[0], p[1], p[0], p[1], finalScore[i], p[2]});
         }
-        chosen.sort((a, b) -> {
+        java.util.Collections.sort(chosen, (a, b) -> {
             int c = Integer.compare(b[4], a[4]);
             return c != 0 ? c : Integer.compare(a[5], b[5]);
         });
@@ -862,7 +864,7 @@ public class GoGame implements SquareGame {
                         wk.nodeCount = 0;
                         int a = sharedAlpha.get();
                         int sc = -wk.searchGo(d - 1, -INF, -a, 3 - rootColor, 1);
-                        if (!wk.aborted && sc > a) sharedAlpha.accumulateAndGet(sc, Math::max);
+                        if (!wk.aborted && sc > a) Concurrency.raiseMax(sharedAlpha, sc);
                         return new int[]{sc, wk.aborted ? 1 : 0, wk.nodeCount};
                     });
                 }

@@ -19,6 +19,7 @@ import com.lean.board.R;
 import com.lean.board.Ui;
 import com.lean.board.net.Net;
 
+import java.util.Locale;
 import java.util.Random;
 
 /** 斗地主大厅：搜索房间 / 创建(可加密) / 手动加入。 */
@@ -151,7 +152,7 @@ public class DdzLobbyActivity extends BaseActivity {
                 .setBody(box)
                 .addButton(getString(R.string.start), true, () -> {
                     String code = "";
-                    if (enc.isChecked()) code = String.format("%06d", new Random().nextInt(1000000));
+                    if (enc.isChecked()) code = String.format(Locale.US, "%06d", new Random().nextInt(1000000));
                     final String fc = code;
                     DdzNet net = new DdzNet();
                     net.hostRoom(this, Profile.nick(this), code, DdzNet.PORT, new DdzNet.L() {

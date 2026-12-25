@@ -180,16 +180,11 @@ public class MainActivity extends BaseActivity {
     }
 
     private String diffName(int d) {
-        return getString(d == 0 ? R.string.diff_easy : d == 2 ? R.string.diff_hard
-                : d == 3 ? R.string.diff_hell : R.string.diff_normal);
+        return getString(d == 0 ? R.string.diff_easy : d == 2 ? R.string.diff_hard : R.string.diff_normal);
     }
 
-    /** 围棋/五子棋/中国象棋/国际象棋多了第 4 档「地狱」（外部超强引擎）；其它棋种保持 3 档。 */
-    private String[] diffNames(boolean hell) {
-        if (hell) {
-            return new String[]{getString(R.string.diff_easy), getString(R.string.diff_normal),
-                    getString(R.string.diff_hard), getString(R.string.diff_hell)};
-        }
+    /** 非百分比棋种（斗兽棋 / 跳棋 / 军棋）的固定三档。 */
+    private String[] diffNames() {
         return new String[]{getString(R.string.diff_easy), getString(R.string.diff_normal), getString(R.string.diff_hard)};
     }
 
@@ -528,9 +523,8 @@ public class MainActivity extends BaseActivity {
         final int[] size = {type == 2 ? Settings.lastSize(this, curKey) : 0};
         final int[] rule = {type == 2 ? Settings.lastRule(this, curKey) : 0};
         final boolean pctGame = isPercentGame(type);
-        final boolean hasHell = false; // 国际象棋改为 1–100% 滑条后不再使用固定“地狱”档
         if (!pctGame) {
-            if (!hasHell && diff[0] > 2) diff[0] = 2;
+            diff[0] = Math.max(0, Math.min(2, diff[0]));
         } else {
             diff[0] = Math.min(Levels.clampPercent(diff[0]), maxPercentFor(type, size[0]));
         }
@@ -560,7 +554,7 @@ public class MainActivity extends BaseActivity {
             d.addRow(sr.view);
         } else {
             final LinearLayout rDiff = Ui.row(this, getString(R.string.difficulty), diffName(diff[0]), null);
-            rDiff.setOnClickListener(v -> Ui.popup(this, v, diffNames(hasHell), diff[0], i -> {
+            rDiff.setOnClickListener(v -> Ui.popup(this, v, diffNames(), diff[0], i -> {
                 diff[0] = i;
                 Ui.setRowValue(rDiff, diffName(i));
             }));
@@ -919,7 +913,6 @@ public class MainActivity extends BaseActivity {
         Net.invite(p.addr, netGame(type), key, rule, size, renju, new Net.InviteCb() {
             @Override
             public void onAccepted(Net.Session s) {
-                android.util.Log.d("LN", "UI onAccepted mySide=" + s.mySide + " game=" + s.game);
                 closeInviteDialog();
                 startLanGame(s);
             }
@@ -960,7 +953,6 @@ public class MainActivity extends BaseActivity {
 
     /** 收到邀请：显示 谁 · 哪个棋种 · 什么规则，接受/拒绝。 */
     private void onInviteReceived(final Net.Invite inv) {
-        android.util.Log.d("LN", "UI onInviteReceived from=" + inv.from + " game=" + inv.game);
         if (inviteDialog != null || pendingInvite != null) {
             inv.reject();
             return;
@@ -999,7 +991,6 @@ public class MainActivity extends BaseActivity {
                 .addButton(getString(R.string.lan_accept), true, () -> {
                     pendingInvite = null;
                     boolean ok = inv.accept();
-                    android.util.Log.d("LN", "UI accept ok=" + ok + " session=" + (Net.session != null));
                     closeInviteDialog0();
                     if (ok && Net.session != null) startLanGame(Net.session);
                     else toast(getString(R.string.lan_failed));
@@ -1023,7 +1014,6 @@ public class MainActivity extends BaseActivity {
 
     /** 会话已建立（我是先手 1 / 后手 2）：按会话里的棋种与规则打开对局页。 */
     private void startLanGame(Net.Session s) {
-        android.util.Log.d("LN", "UI startLanGame game=" + s.game + " key=" + s.key + " mySide=" + s.mySide);
         if (s.game == Net.GAME_SQUARE) {
             Intent it = new Intent(this, com.lean.board.board.SquareActivity.class);
             it.putExtra("key", s.key);
@@ -1203,7 +1193,7 @@ public class MainActivity extends BaseActivity {
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
 
-        String base = "/data/data/" + getPackageName();
+        String base = getApplicationInfo().dataDir;
         try {
             if (getFilesDir() != null && getFilesDir().getParentFile() != null)
                 base = getFilesDir().getParentFile().getAbsolutePath();

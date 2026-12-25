@@ -20,7 +20,6 @@
     <string name="diff_easy">Easy</string>
     <string name="diff_normal">Normal</string>
     <string name="diff_hard">Hard</string>
-    <string name="diff_hell">Hell</string>
     <string name="side_black">Black (first)</string>
     <string name="side_white">White (second)</string>
     <string name="side_red">Red (first)</string>
@@ -53,8 +52,6 @@
     <string name="forbidden_44">double-four</string>
     <string name="forbidden_33">double-three</string>
     <string name="forbidden_generic">forbidden point</string>
-    <string name="records_hint">Game records saved automatically (no permission needed)</string>
-    <string name="records_count_fmt">%d games archived</string>
     <string name="settings_theme">Dark mode</string>
     <string name="theme_system">Follow system</string>
     <string name="theme_dark">Dark</string>
@@ -93,30 +90,16 @@
     <string name="storage_common_title">Other</string>
     <string name="storage_common">History: shared_prefs/game_history.xml\nSettings: shared_prefs/settings.xml\nNickname &amp; avatar: shared_prefs/profile.xml, files/avatar.png</string>
     <string name="lan_desc">Play with a friend on the same Wi-Fi, or via direct IPv6.</string>
-    <string name="lan_host">Create room</string>
-    <string name="lan_join">Join room</string>
-    <string name="lan_port">Port</string>
-    <string name="lan_waiting">Waiting for opponent…</string>
-    <string name="lan_your_ip">Your addresses (share with friend):</string>
     <string name="lan_scan">Search again</string>
     <string name="lan_scanning">Searching nearby rooms…</string>
     <string name="lan_found">Rooms found — tap to join</string>
     <string name="lan_none">No rooms found. Make sure both devices are on the same Wi-Fi.</string>
-    <string name="lan_manual">Manual connect (IPv6 / IPv4)</string>
     <string name="lan_ip_hint">e.g. 2408:… or 192.168.1.5</string>
     <string name="lan_connect">Connect</string>
     <string name="lan_connecting">Connecting…</string>
     <string name="lan_failed">Connection failed</string>
     <string name="lan_peer_left">Opponent disconnected</string>
     <string name="lan_peer_turn">opponent thinking…</string>
-    <string name="lan_desync">Game out of sync, connection closed</string>
-    <string name="lan_undo_req">Opponent asks to undo %d move(s). Allow?</string>
-    <string name="lan_reset_req">Opponent asks to restart. Allow?</string>
-    <string name="lan_undo_wait">Waiting for opponent…</string>
-    <string name="lan_denied">Opponent declined</string>
-    <string name="lan_allow">Allow</string>
-    <string name="lan_deny">Decline</string>
-    <string name="lan_host_side">Host side</string>
     <string name="lan_privacy">Devices connect directly, without a server.</string>
     <string name="menu_doudizhu">Dou Di Zhu</string>
     <string name="menu_lan_hub">Online Lobby</string>
@@ -126,38 +109,28 @@
     <string name="tab_chess">Board</string>
     <string name="tab_cards">Cards</string>
     <string name="tab_me">Me</string>
-    <string name="mini_more">More mini games coming soon.</string>
     <string name="ms_title">Minesweeper</string>
     <string name="cards_more">More card games (coming soon)</string>
     <string name="cards_desc">Friend rooms with scoring.</string>
     <string name="profile_hint">Tap to edit nickname / avatar</string>
     <string name="profile_edit">Edit profile</string>
     <string name="profile_reroll">Random nickname + avatar</string>
-    <string name="profile_rerolled">Randomized</string>
     <string name="save">Save</string>
     <string name="go_pass">Pass</string>
-    <string name="p1_win">Player 1 wins!</string>
-    <string name="p2_win">Player 2 wins!</string>
-    <string name="p1_turn">Player 1 to move</string>
-    <string name="p2_turn">Player 2 to move</string>
     <string name="new_game">New game</string>
     <string name="score">Score</string>
     <string name="best_score">Best</string>
     <string name="win_2048">You made 2048!</string>
     <string name="game_over">Game over</string>
     <string name="flag_mode">Flag mode</string>
-    <string name="flag_mode_on">Flag mode ON</string>
     <string name="ms_easy">Easy 9×9</string>
     <string name="ms_hard">Hard 16×16</string>
     <string name="ms_left">Mines left</string>
     <string name="ms_win">You win!</string>
     <string name="ms_lose">Boom!</string>
     <string name="lan_manual_try">Not found? Try manual connect</string>
-    <string name="lan_accept_title">Connection request</string>
-    <string name="lan_accept_fmt">%1$s (%2$s) wants to connect. Accept?</string>
     <string name="lan_accept">Accept</string>
     <string name="lan_reject">Decline</string>
-    <string name="lan_mute">Don\'t show invites from TA for 2 minutes</string>
     <string name="ddz_desc">3-player Dou Di Zhu. Create or join a room; ready up to deal.</string>
     <string name="ddz_create">Create room</string>
     <string name="ddz_encrypt">Encrypt room (6-digit code)</string>
@@ -179,8 +152,6 @@
     <string name="ddz_play">Play</string>
     <string name="ddz_pass">Pass</string>
     <string name="ddz_hint">Hint</string>
-    <string name="ddz_emo">Emote</string>
-    <string name="ddz_chat">Chat</string>
     <string name="ddz_leave">Leave table</string>
     <string name="ddz_hold_hint">Deal starts after all 3 players are seated and ready.</string>
     <string name="ddz_room_hint">Room on %1$s:%2$d\nOthers join with: Manual join → %1$s:%2$d</string>
@@ -198,8 +169,6 @@
     <string name="mode_pvp_desc">Two players on one screen</string>
     <string name="mode_lan_badge">联</string>
     <string name="mode_lan_desc">Same Wi-Fi, device to device</string>
-    <string name="lan_host_desc">Create a room and wait for a friend</string>
-    <string name="lan_join_desc">Search nearby rooms or type an IP</string>
     <string name="lan_square_note">Online games use the 9-line board and standard rules.</string>
     <string name="square_go_desc">9/13/19 lines · Area or territory scoring</string>
     <string name="square_chess_desc">Full rules · Castling can be disabled</string>
@@ -276,7 +245,6 @@
     <string name="settings_fullscreen">Full screen (hide status bar)</string>
     <string name="settings_material">Surface material</string>
     <string name="material_liquid">Translucent</string>
-    <string name="material_translucent">Translucent</string>
     <string name="material_solid">Solid</string>
 
     <!-- 中途结束警告 -->
@@ -289,7 +257,6 @@
     <string name="history_games_title">Game History</string>
     <string name="history_no_records">No finished board games yet</string>
     <string name="history_entry_fmt">%1$s · %2$s · %3$s</string>
-    <string name="history_mode_fmt">%1$s · %2$s</string>
     <string name="history_result_win">Win</string>
     <string name="history_result_lose">Lose</string>
     <string name="history_result_draw">Draw</string>
@@ -302,7 +269,6 @@
     <string name="replay_next">Next</string>
     <string name="replay_first">Start</string>
     <string name="replay_last">End</string>
-    <string name="replay_speed">Speed</string>
     <string name="replay_step_fmt">Move %1$d / %2$d</string>
     <string name="replay_no_moves">No moves to replay</string>
     <string name="ms_result_win">Win</string>
@@ -397,7 +363,6 @@
     <string name="ddz_send">Send</string>
     <string name="ddz_chat_log">Chat log</string>
     <string name="ddz_chat_empty">No messages yet</string>
-    <string name="ddz_quick">Quick chat</string>
     <string name="ddz_mult_fmt">Multiplier ×%d</string>
     <string name="ddz_called_fmt">%s called landlord</string>
     <string name="ddz_grabbed_fmt">%s grabbed, multiplier doubled</string>
@@ -433,37 +398,27 @@
     <string name="g_snake_desc">Retro pixels · four directions · speeds up</string>
     <string name="g_merge">Merge Fruit</string>
     <string name="g_merge_desc">Physics drop · same fruits merge · reach the melon</string>
-    <string name="g_combo">Combo</string>
     <string name="g_lines">Lines</string>
     <string name="g_level">Level</string>
     <string name="g_steps">Moves</string>
     <string name="g_next">Next</string>
-    <string name="g_hold">Hold</string>
     <string name="g_erase">Erase</string>
     <string name="g_notes">Notes</string>
     <string name="g_hint">Hint</string>
     <string name="g_undo">Undo</string>
     <string name="g_size">Size</string>
-    <string name="g_speed">Speed</string>
     <string name="g_pause">Pause</string>
-    <string name="g_resume">Resume</string>
     <string name="g_sudoku_win">Solved! Time %s</string>
-    <string name="g_sudoku_note_on">Notes on</string>
-    <string name="g_sudoku_note_off">Notes off</string>
     <string name="g_puzzle_win">Solved! %1$d moves · %2$s</string>
     <string name="g_snake_over">Crashed, score %d</string>
-    <string name="g_snake_ready">Tap a direction to start</string>
     <string name="g_tetris_over">Game over · score %d</string>
     <string name="g_merge_over">No room left, score %d</string>
     <string name="g_merge_best">Best %s</string>
-    <string name="g_start">Start</string>
     <string name="g_easy">Easy</string>
     <string name="g_normal">Normal</string>
     <string name="g_hard">Hard</string>
     <string name="g_small">Small</string>
     <string name="g_large">Large</string>
-    <string name="g_slow">Slow</string>
-    <string name="g_fast">Fast</string>
     <string name="g_paused">Paused</string>
     <string name="g_left">Left</string>
     <string name="g_right">Right</string>
@@ -490,7 +445,7 @@
     <string name="winrate_label_fmt">%1$s %2$d%%</string>
     <string name="winrate_eval_label">AI winrate</string>
 
-    <string name="strength_hint_gomoku">1%–100%, Rapfi engine; 100% is full strength</string>
-    <string name="strength_hint_xiangqi">1%–100%, Pikafish engine with weighted top moves; 100% is full strength</string>
-    <string name="strength_hint_chess">1%–100%, Stockfish engine with weighted top moves; 100% is full strength</string>
+    <string name="strength_hint_gomoku" formatted="false">1%–100%, Rapfi engine; 100% is full strength</string>
+    <string name="strength_hint_xiangqi" formatted="false">1%–100%, Pikafish engine with weighted top moves; 100% is full strength</string>
+    <string name="strength_hint_chess" formatted="false">1%–100%, Stockfish engine with weighted top moves; 100% is full strength</string>
 </resources>

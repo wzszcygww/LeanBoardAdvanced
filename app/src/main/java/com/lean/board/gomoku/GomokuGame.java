@@ -1,5 +1,7 @@
 package com.lean.board.gomoku;
 
+import com.lean.board.Concurrency;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -466,7 +468,7 @@ public class GomokuGame {
                     if (ga > a) a = ga;
                 }
                 v = minimax(depth - 1, a, INF, opp, 2, width, color);
-                if (sa != null && v > a) sa.accumulateAndGet(v, Math::max);
+                if (sa != null && v > a) Concurrency.raiseMax(sa, v);
             }
             removeStone(r, c);
             if (aborted) break;
@@ -620,7 +622,7 @@ public class GomokuGame {
             if (safeTimeout) safe.clear(); // 没筛完就整批作废，退回未筛选的候选，避免误杀好着
             if (!safe.isEmpty()) {
                 // 按“己方进攻 + 对手威胁 + 中心”排序，供迭代加深使用
-                safe.sort((a, b) -> Integer.compare(
+                java.util.Collections.sort(safe, (a, b) -> Integer.compare(
                         placementScore(b[0], b[1], color) * 2 + placementScore(b[0], b[1], opp) * 2 + centerBias(b[0], b[1]),
                         placementScore(a[0], a[1], color) * 2 + placementScore(a[0], a[1], opp) * 2 + centerBias(a[0], a[1])));
                 root = safe;

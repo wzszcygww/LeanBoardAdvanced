@@ -11,7 +11,10 @@ import android.graphics.Canvas;
 import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
 
 import com.lean.board.board.SquareActivity;
 
@@ -87,6 +90,94 @@ public class AdvancedUiTest {
         down.recycle();
         move.recycle();
         up.recycle();
+    }
+
+
+    /** 把 v 的左上角换算成相对 ancestor 的坐标。 */
+    private static int[] offsetIn(View v, View ancestor) {
+        int x = 0, y = 0;
+        View cur = v;
+        while (cur != null && cur != ancestor) {
+            x += cur.getLeft();
+            y += cur.getTop();
+            cur = cur.getParent() instanceof View ? (View) cur.getParent() : null;
+        }
+        return new int[]{x, y};
+    }
+
+    /**
+     * 真实 PageScrollView 集成回归：在滚动页里按下滑条，横向拖动时手指同时上下漂移，
+     * 页面不能抢走手势（滑条不能收到 CANCEL），后续横向移动仍继续改变进度；
+     * 抬手后普通竖向滑动仍能正常滚动页面。
+     */
+    @Test
+    public void sliderDragSurvivesVerticalDriftInsidePageScrollView() {
+        Activity a = Robolectric.buildActivity(Activity.class).setup().get();
+        Ui.SliderRow sr = Ui.slider(a, "AI 强度", 100, 50, "50%", "hint");
+        LinearLayout content = new LinearLayout(a);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.addView(sr.view, new LinearLayout.LayoutParams(600, ViewGroup.LayoutParams.WRAP_CONTENT));
+        content.addView(new View(a), new LinearLayout.LayoutParams(600, 1600));
+
+        PageScrollView page = new PageScrollView(a);
+        page.addView(content, new ScrollView.LayoutParams(600, ViewGroup.LayoutParams.WRAP_CONTENT));
+        page.measure(View.MeasureSpec.makeMeasureSpec(600, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(400, View.MeasureSpec.EXACTLY));
+        page.layout(0, 0, 600, 400);
+        int[] pos = offsetIn(sr.bar, page);
+        int y0 = pos[1] + sr.bar.getHeight() / 2;
+        int x0 = pos[0] + Math.round(sr.bar.getWidth() * 0.30f);
+
+        long t = SystemClock.uptimeMillis();
+        MotionEvent down = MotionEvent.obtain(t, t, MotionEvent.ACTION_DOWN, x0, y0, 0);
+        page.dispatchTouchEvent(down);
+        assertEquals("按下时页面不应滚动", 0, page.getScrollY());
+
+        // 横向拖到 45%，手指同时向下漂移 140px（超过 touch slop 很多）
+        int x1 = pos[0] + Math.round(sr.bar.getWidth() * 0.45f);
+        int midProgress = -1;
+        for (int i = 1; i <= 5; i++) {
+            float fx = x0 + (x1 - x0) * i / 5f;
+            float fy = y0 + 140f * i / 5f;
+            MotionEvent mv = MotionEvent.obtain(t, t + i * 16L, MotionEvent.ACTION_MOVE, fx, fy, 0);
+            page.dispatchTouchEvent(mv);
+            mv.recycle();
+        }
+        midProgress = sr.bar.getProgress();
+        assertEquals("滑条拖动期间页面不能滚动", 0, page.getScrollY());
+
+        // 手指已经下偏 140px，继续横向拖到 75%：如果滑条被 CANCEL，这里进度不会再涨
+        int x2 = pos[0] + Math.round(sr.bar.getWidth() * 0.75f);
+        for (int i = 1; i <= 5; i++) {
+            float fx = x1 + (x2 - x1) * i / 5f;
+            float fy = y0 + 140f + 30f * i / 5f;
+            MotionEvent mv = MotionEvent.obtain(t, t + 100L + i * 16L, MotionEvent.ACTION_MOVE, fx, fy, 0);
+            page.dispatchTouchEvent(mv);
+            mv.recycle();
+        }
+        int endProgress = sr.bar.getProgress();
+        assertTrue("纵向漂移后滑条仍应继续响应横向拖动: mid=" + midProgress + " end=" + endProgress,
+                endProgress > midProgress + 15);
+        assertTrue("滑条进度应超过 60%: " + (endProgress + 1), endProgress + 1 > 60);
+        assertEquals("整个拖动过程页面不能滚动", 0, page.getScrollY());
+
+        MotionEvent up = MotionEvent.obtain(t, t + 200L, MotionEvent.ACTION_UP, x2, y0 + 170f, 0);
+        page.dispatchTouchEvent(up);
+        up.recycle();
+        down.recycle();
+
+        // 抬手后锁定必须释放：从空白区往上滑，页面照常滚动
+        long t2 = t + 500L;
+        MotionEvent d2 = MotionEvent.obtain(t2, t2, MotionEvent.ACTION_DOWN, 300, 320, 0);
+        page.dispatchTouchEvent(d2);
+        MotionEvent m2 = MotionEvent.obtain(t2, t2 + 20L, MotionEvent.ACTION_MOVE, 300, 160, 0);
+        page.dispatchTouchEvent(m2);
+        MotionEvent m2b = MotionEvent.obtain(t2, t2 + 40L, MotionEvent.ACTION_MOVE, 300, 100, 0);
+        page.dispatchTouchEvent(m2b);
+        MotionEvent u2 = MotionEvent.obtain(t2, t2 + 60L, MotionEvent.ACTION_UP, 300, 100, 0);
+        page.dispatchTouchEvent(u2);
+        d2.recycle(); m2.recycle(); m2b.recycle(); u2.recycle();
+        assertTrue("滑条抬手后页面应恢复正常滚动", page.getScrollY() > 0);
     }
 
     @Test

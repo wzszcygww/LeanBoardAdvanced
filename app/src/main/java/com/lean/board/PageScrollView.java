@@ -23,6 +23,8 @@ public class PageScrollView extends ScrollView {
     private final OverScroller scroller;
     private float downX, downY, lastY;
     private boolean dragging;
+    /** 子视图（例如难度滑条）正在拖动，期间页面不接管竖向手势。 */
+    private boolean childLock;
     private VelocityTracker vt;
 
     public PageScrollView(Context c) {
@@ -38,7 +40,9 @@ public class PageScrollView extends ScrollView {
 
     @Override
     public void requestDisallowInterceptTouchEvent(boolean disallowIntercept) {
-        // 忽略子视图的禁止拦截请求：卡片不会把页面滚动锁死
+        // 只记录子视图的请求，不改变系统 ScrollView 的内部状态：
+        // 滑条按下时锁住页面滚动，抬手后自动恢复；普通卡片不会锁死页面。
+        childLock = disallowIntercept;
     }
 
     @Override
@@ -92,6 +96,7 @@ public class PageScrollView extends ScrollView {
                 downY = ev.getY();
                 lastY = downY;
                 dragging = false;
+                childLock = false; // 新的一次触摸：等子视图自己决定是否禁止页面滚动
                 if (!scroller.isFinished()) scroller.abortAnimation();
                 try {
                     if (vt != null) vt.recycle();
@@ -104,6 +109,16 @@ public class PageScrollView extends ScrollView {
                 return true;
             case MotionEvent.ACTION_MOVE: {
                 if (!dragging) {
+                    if (childLock) {
+                        if (vt != null) {
+                            try {
+                                vt.addMovement(ev);
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                        super.dispatchTouchEvent(ev);
+                        return true;
+                    }
                     float dy = ev.getY() - downY;
                     float dx = ev.getX() - downX;
                     if (Math.abs(dy) > slop && Math.abs(dy) >= Math.abs(dx)) {
@@ -141,6 +156,7 @@ public class PageScrollView extends ScrollView {
             }
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_CANCEL: {
+                childLock = false;
                 if (dragging) {
                     dragging = false;
                     if (action == MotionEvent.ACTION_UP && vt != null) {

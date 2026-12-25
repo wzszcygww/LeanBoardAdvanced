@@ -1,5 +1,7 @@
 package com.lean.board.board;
 
+import com.lean.board.Concurrency;
+
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -531,7 +533,7 @@ public class JunqiGame implements SquareGame {
                         if (ts != Integer.MIN_VALUE) return new int[]{ts, 0, 0};
                         int a = sharedAlpha.get();
                         int sc = -wk.search(d - 1, -INF, -a, 1);
-                        if (!wk.aborted && sc > a) sharedAlpha.accumulateAndGet(sc, Math::max);
+                        if (!wk.aborted && sc > a) Concurrency.raiseMax(sharedAlpha, sc);
                         return new int[]{sc, wk.aborted ? 1 : 0, wk.nodeCount};
                     });
                 }

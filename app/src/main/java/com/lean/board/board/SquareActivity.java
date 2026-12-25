@@ -359,7 +359,7 @@ public class SquareActivity extends BaseActivity {
             if ("go".equals(key) || "chess".equals(key))
                 return getString(R.string.ai_title_fmt, Levels.label(this, diff));
             return getString(R.string.ai_title_fmt, getString(diff == 0 ? R.string.diff_easy
-                    : diff == 2 ? R.string.diff_hard : diff == 3 ? R.string.diff_hell : R.string.diff_normal));
+                    : diff == 2 ? R.string.diff_hard : R.string.diff_normal));
         }
         return getString(R.string.mode_pvp);
     }

@@ -713,7 +713,6 @@ public final class Net {
             inv.rule = o.optInt("rule", 0);
             inv.size = o.optInt("size", 0);
             inv.renju = o.optBoolean("renju", false);
-            android.util.Log.d("LN", "conn invite from=" + inv.from + " addr=" + addr + " game=" + inv.game + " busy=" + busy);
             boolean acceptedOrBusy;
             final Listener l;
             synchronized (LOCK) {
@@ -721,7 +720,6 @@ public final class Net {
                 l = listener;
             }
             if (acceptedOrBusy || l == null) {
-                android.util.Log.d("LN", "conn reply busy (l=" + (l != null) + ")");
                 out.println(msg("busy").toString());
                 out.flush();
                 closeAsync(c);
@@ -781,7 +779,6 @@ public final class Net {
                 inviteSocket = s;
                 Object[] hp = parseAddr(addr);
                 s.connect(new InetSocketAddress((String) hp[0], (Integer) hp[1]), 5000);
-                android.util.Log.d("LN", "invite connected " + addr);
                 s.setTcpNoDelay(true);
                 s.setSoTimeout(120000);
                 BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream(), UTF8));
@@ -799,7 +796,6 @@ public final class Net {
                 out.println(q.toString());
                 out.flush();
                 String line = in.readLine();
-                android.util.Log.d("LN", "invite reply: " + line);
                 if (line == null) throw new Exception("closed");
                 JSONObject r = new JSONObject(line);
                 String rt = r.optString("t");
@@ -826,7 +822,6 @@ public final class Net {
                     sess.peerPort = (Integer) hp[1];
                     session = sess;
                     busy = true;
-                    android.util.Log.d("LN", "invite accepted, mySide=1 peer=" + sess.peer);
                     MAIN.post(() -> cb.onAccepted(sess));
                 } else {
                     endInvite();
@@ -835,7 +830,6 @@ public final class Net {
                     else MAIN.post(cb::onRejected);
                 }
             } catch (Throwable e) {
-                android.util.Log.d("LN", "invite error: " + e);
                 endInvite();
                 closeAsync(s);
                 MAIN.post(() -> cb.onError(String.valueOf(e.getMessage())));

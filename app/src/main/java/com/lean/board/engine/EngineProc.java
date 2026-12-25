@@ -1,5 +1,7 @@
 package com.lean.board.engine;
 
+import android.os.Build;
+
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -139,10 +141,12 @@ final class EngineProc {
         } catch (Throwable ignored) {
         }
         try {
-            if (!proc.waitFor(300, TimeUnit.MILLISECONDS)) proc.destroyForcibly();
+            if (Build.VERSION.SDK_INT >= 26) {
+                if (!proc.waitFor(300, TimeUnit.MILLISECONDS)) proc.destroyForcibly();
+            }
         } catch (Throwable ignored) {
             try {
-                proc.destroyForcibly();
+                if (Build.VERSION.SDK_INT >= 26) proc.destroyForcibly();
             } catch (Throwable ignored2) {
             }
         }
